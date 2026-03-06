@@ -1,4 +1,4 @@
-package ebassignment3.crud-api;
+package ebassignment3.crud_api;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
