@@ -1,4 +1,4 @@
-package com.csc340.crud_api;
+package ebassignment3.crud-api;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,7 +20,6 @@ public class Character {
 
   @Column(nullable = false)
   private String description;
-
   private String universe;
   private String role;
 
