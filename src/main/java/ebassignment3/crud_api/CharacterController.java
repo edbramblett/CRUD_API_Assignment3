@@ -98,44 +98,7 @@ public class CharacterController {
     return ResponseEntity.ok(characters);
   }
 
-  /**
-   * Endpoint to retrieve a character by their role.
-   *
-   * @param role The role to filter characters by, provided as a path variable.
-   * @return ResponseEntity containing the character if found, or a 404 Not Found
-   *         status if not found.
-   */
-  @GetMapping("/role/{role}")
-  public ResponseEntity<Character> getCharacterByRole(@PathVariable String role) {
-    Character character = characterService.getCharacterByRole(role);
-    if (character != null) {
-      return ResponseEntity.ok(character);
-    } else {
-      return ResponseEntity.notFound().build();
-    }
-  }
 
-
-  /**
-   * Endpoint to search for students by name. If the name parameter is provided,
-   * it will return students whose names contain the specified value. If the name
-   * parameter is not provided, it will return all students.
-   *
-   * @param name The name to search for, provided as a request parameter. This
-   *             parameter is optional.
-   * @return ResponseEntity containing a collection of students that match the
-   *         search criteria, or all students if no name is provided.
-   */
-  @GetMapping("/search")
-  public ResponseEntity<Collection<Character>> searchStudentsByName(@RequestParam(required = false) String name) {
-    List<Character> characters;
-    if (name != null) {
-      characters = characterService.searchCharactersByName(name);
-    } else {
-      characters = characterService.getAllCharacters();
-    }
-    return ResponseEntity.ok(characters);
-  }
 
   /**
    * Endpoint to retrieve a character by their role.
