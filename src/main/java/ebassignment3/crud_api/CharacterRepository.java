@@ -14,5 +14,5 @@ public interface CharacterRepository extends JpaRepository<Character, Long> {
   @Query(value = "SELECT c.* FROM characters c WHERE c.name like %?1%", nativeQuery = true)
   List<Character> findByName(String name);
 
-  Character findByRole(String role);
+  Character findByTeam(String team);
 }

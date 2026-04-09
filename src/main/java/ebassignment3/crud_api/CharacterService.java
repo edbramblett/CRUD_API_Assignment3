@@ -31,7 +31,7 @@ public class CharacterService {
           character.setName(updatedCharacter.getName());
           character.setDescription(updatedCharacter.getDescription());
           character.setUniverse(updatedCharacter.getUniverse());
-          character.setRole(updatedCharacter.getRole());
+          character.setTeam(updatedCharacter.getTeam());
           return characterRepository.save(character);
         })
         .orElse(null);
@@ -49,8 +49,8 @@ public class CharacterService {
     return characterRepository.findByName(name);
   }
 
-  public Character getCharacterByRole(String role) {
-    return characterRepository.findByRole(role);
+  public Character getCharacterByTeam(String team) {
+    return characterRepository.findByTeam(team);
   }
 
 }
