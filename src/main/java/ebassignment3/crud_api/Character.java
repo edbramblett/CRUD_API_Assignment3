@@ -21,24 +21,27 @@ public class Character {
   @Column(nullable = false)
   private String description;
   private String universe;
-  private String role;
+  private String team;
+  private String imageUrl;
 
   public Character() {
   }
 
-  public Character(String name, String description, String universe, String role) {
+  public Character(String name, String description, String universe, String team, String imageUrl) {
     this.name = name;
     this.description = description;
     this.universe = universe;
-    this.role = role;
+    this.team = team;
+    this.imageUrl = imageUrl;
   }
 
-  public Character(Long characterId, String name, String description, String universe, String role) {
+  public Character(Long characterId, String name, String description, String universe, String team, String imageUrl) {
     this.characterId = characterId;
     this.name = name;
     this.description = description;
     this.universe = universe;
-    this.role = role;
+    this.team = team;
+    this.imageUrl = imageUrl;
   }
 
   public Long getCharacterId() {
@@ -73,12 +76,20 @@ public class Character {
     this.universe = universe;
   }
 
-  public String getRole() {
-    return role;
+  public String getTeam() {
+      return team;
   }
 
-  public void setRole(String role) {
-    this.role = role;
+  public void setTeam(String team) {
+      this.team = team;
+  }
+
+  public String getImageUrl() {
+    return imageUrl;
+  }
+
+  public void setImageUrl(String imageUrl) {
+      this.imageUrl = imageUrl;
   }
 
 }

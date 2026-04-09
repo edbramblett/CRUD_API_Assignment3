@@ -101,16 +101,16 @@ public class CharacterController {
 
 
   /**
-   * Endpoint to retrieve a character by their role.
+   * Endpoint to retrieve a character by their team.
    *
-   * @param role The role of the character to retrieve, provided as a
+   * @param team The team of the character to retrieve, provided as a
    *             path variable.
    * @return ResponseEntity containing the character if found, or a 404 Not Found
    *         status if not found.
    */
-  @GetMapping("/role/{role}")
-  public ResponseEntity<Character> getCharacterByRole(@PathVariable String role) {
-    Character character = characterService.getCharacterByRole(role);
+  @GetMapping("/team/{team}")
+  public ResponseEntity<Character> getCharacterByTeam(@PathVariable String team) {
+    Character character = characterService.getCharacterByTeam(team);
     if (character != null) {
       return ResponseEntity.ok(character);
     } else {
